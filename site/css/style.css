@@ -26,13 +26,15 @@ button { color: inherit; }
 .temp { margin-top: 14px; font-size: 68px; font-weight: 700; line-height: 1; letter-spacing: -.065em; }
 .temp .unit { margin-left: 5px; font-size: .44em; font-weight: 500; line-height: 1.45; letter-spacing: -.04em; vertical-align: top; }
 .hero-range { grid-area: 2 / 1; align-self: baseline; min-width: 0; margin-top: 6px; padding: 0 17px 17px; font-size: 14px; color: var(--text-2); }
-/* 圖示畫到的最高點在圖片高度 12.5% 的地方（太陽光芒的頂端），上方留空讓它停在右上角兩顆按鈕下方 46px */
-.hero-look { grid-area: 1 / 2; align-self: end; min-width: 0; padding-top: calc(46px - 12.5%); }
+.hero-look { grid-area: 1 / 2; align-self: end; min-width: 0; }
 .hero-look-icon { display: block; width: 100%; height: auto; }
 .hero-weather { grid-area: 2 / 2; align-self: baseline; min-width: 0; padding: 0 4px 17px; font-size: 17px; font-weight: 650; line-height: 1.3; text-align: center; }
 /* 選單圖示在溫度卡片右上角 */
 .menu-btn { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; padding: 8px; border: 0; background: none; cursor: pointer; }
-.refresh-btn { right: 44px; }
+/* 地點文字後面的重新整理，跟著文字排。負的外距讓可點範圍變大，但不撐高那一行，
+   排版時右邊也不多佔位置：「臺東縣 太麻里鄉」在 375px 寬的手機上不會被擠到下一行 */
+.refresh-btn { display: inline-block; margin: -8px -8px -8px 0; padding: 8px 8px 8px 6px; border: 0; background: none; color: var(--text-2); vertical-align: middle; cursor: pointer; }
+.refresh-btn svg { display: block; width: 20px; height: 20px; stroke-width: 2.2; }
 .menu-btn svg { display: block; width: 24px; height: 24px; stroke-width: 2.2; }
 
 /* 三格：白底加灰框，中間用直線隔開；名稱在上、數字在下 */

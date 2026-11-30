@@ -12,8 +12,8 @@ function panel(data) {
 }
 
 // 溫度卡片：左欄地點、日期、實測溫度、未來 24 小時最高最低溫；右欄天氣圖示，正下方是天氣現象。
-// 右上角是選單圖示，點了打開地點選單（地點文字本身不是按鈕）；左邊是重新整理。
-// 加到主畫面開啟時沒有瀏覽器的重新整理，整頁重新載入，資料和網站本身都會更新。
+// 右上角是選單圖示，點了打開地點選單（地點文字本身不是按鈕）。
+// 地點文字後面是重新整理：加到主畫面開啟時沒有瀏覽器的重新整理，整頁重新載入，資料和網站本身都會更新。
 export function renderHero(el, data, { onOpenPicker }) {
   const next = data.threeDay?.next24h;
   const weather = data.threeDay?.current.weather;
@@ -25,7 +25,7 @@ export function renderHero(el, data, { onOpenPicker }) {
   menuBtn.innerHTML = menu;
   menuBtn.addEventListener('click', onOpenPicker);
 
-  const refreshBtn = h('button', 'menu-btn refresh-btn');
+  const refreshBtn = h('button', 'refresh-btn');
   refreshBtn.type = 'button';
   refreshBtn.setAttribute('aria-label', '重新整理');
   refreshBtn.innerHTML = refresh;
@@ -35,9 +35,12 @@ export function renderHero(el, data, { onOpenPicker }) {
   const temp = h('div', 'temp', typeof t === 'number' ? String(Math.round(t)) : '--');
   temp.append(h('span', 'unit', '°C'));
 
+  const place = h('div', 'place', `${data.county} ${data.town}`);
+  place.append(refreshBtn);
+
   const text = h('div', 'hero-text');
   text.append(
-    h('div', 'place', `${data.county} ${data.town}`),
+    place,
     h('div', 'hero-date', dateLabel(data.generatedAt)),
     temp,
   );
@@ -53,7 +56,7 @@ export function renderHero(el, data, { onOpenPicker }) {
     card.append(look);
   }
   card.append(h('div', 'hero-weather', weather || '--'));
-  el.replaceChildren(card, refreshBtn, menuBtn);
+  el.replaceChildren(card, menuBtn);
 }
 
 let observer = null;
