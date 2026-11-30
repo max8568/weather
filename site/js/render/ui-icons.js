@@ -7,6 +7,8 @@ const sleeves = 'M9 4L5.5 6l-3 11 2.5 1 2-6.5V20h10v-8.5l2 6.5 2.5-1-3-11L15 4';
 const clothesline = 'M3 7h18M8.5 5v4.5M15.5 5v4.5M6 17v-5a2.5 2.5 0 0 1 5 0v5zM13 17v-5a2.5 2.5 0 0 1 5 0v5z';
 
 export const menu = svg('M5 9h14M5 15h14');
+// 繞一圈的箭頭，箭頭在右上角。
+export const refresh = svg('M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v3.5H16');
 export const chevronRight = svg('M9 6l6 6-6 6');
 export const close = svg('M6 6l12 12M18 6L6 18');
 // 地圖上的定位針，中間一個圓。

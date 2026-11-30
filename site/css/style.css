@@ -31,6 +31,7 @@ button { color: inherit; }
 .hero-weather { grid-area: 2 / 2; align-self: baseline; min-width: 0; padding: 0 4px 17px; font-size: 17px; font-weight: 650; line-height: 1.3; text-align: center; }
 /* 選單圖示在溫度卡片右上角 */
 .menu-btn { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; padding: 8px; border: 0; background: none; cursor: pointer; }
+.refresh-btn { right: 44px; }
 .menu-btn svg { display: block; width: 24px; height: 24px; stroke-width: 2.2; }
 
 /* 三格：白底加灰框，中間用直線隔開；名稱在上、數字在下 */
