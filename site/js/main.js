@@ -102,3 +102,11 @@ async function init() {
   load();
 }
 init();
+
+// 加到主畫面的 app 切回來時不會自己更新；離開超過一分鐘再回來就整頁重新載入。
+// 只離開一下就回來（例如看一則通知）不重新載入，畫面不會每次都閃一下「載入中」。
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (hiddenAt && Date.now() - hiddenAt >= 60000) location.reload();
+});
